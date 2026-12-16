@@ -351,10 +351,12 @@ const count=k=>todo().filter(i=>done(k,i.id)).length;
 /* ── Firebase: 로그인 없이 읽고, 반 관리자만 자기 반에 쓰기 ── */
 const FB=!!(FIREBASE.apiKey&&FIREBASE.databaseURL),DBU=FIREBASE.databaseURL.replace(/\/+$/,'');
 const mail=c=>c+'@saving-care.example.com';
-let net={},netOk=false,full=false,tok='',tokEnd=0,sending=false;
+let net={},netOk=false,full=false,wrote=0,warned=false,tok='',tokEnd=0,sending=false;
 if(FB)try{net=JSON.parse(localStorage.getItem(LS+'-net'))||{}}catch(e){}
 async function call(url,opt){
-  const x=await fetch(url,opt),j=await x.json().catch(()=>null);
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+  let x;try{x=await fetch(url,{...opt,signal:ac.signal})}finally{clearTimeout(to)}
+  const j=await x.json().catch(()=>null);
   if(!x.ok){const e=new Error(j&&j.error&&(j.error.message||j.error)||'HTTP '+x.status);e.status=x.status;throw e}
   return j;
 }
@@ -372,13 +374,15 @@ async function token(){
 /* 기록 불러오기: 평소에는 이번 주만, 기록 화면에서는 전체 */
 async function pull(from=monday(today)){
   if(!FB)return;
+  const w=wrote,was=netOk;let changed=false;
   try{
     const q='?orderBy='+encodeURIComponent('"$key"')+'&startAt='+encodeURIComponent(`"${from}"`),j=await call(DBU+'/checks.json'+q,{cache:'no-store'})||{};
-    for(const k in net)if(k>=from)delete net[k];
-    Object.assign(net,j);netOk=true;
-    try{localStorage.setItem(LS+'-net',JSON.stringify(net))}catch(e){}
+    if(w!==wrote)return;   /* 불러오는 사이에 내가 체크했으면 옛날 내용이므로 버림 */
+    const old={};for(const k in net)if(k>=from)old[k]=net[k];
+    changed=JSON.stringify(old)!==JSON.stringify(j);netOk=true;
+    if(changed){for(const k in old)delete net[k];Object.assign(net,j);try{localStorage.setItem(LS+'-net',JSON.stringify(net))}catch(e){}}
   }catch(e){netOk=false}
-  if(view!=='items'&&view!=='setup')draw();
+  if((changed||was!==netOk)&&view!=='setup')draw();   /* 바뀐 게 있을 때만 다시 그림 */
 }
 /* 체크 보내기: 바뀐 항목만 보내고, 인터넷이 끊기면 모아 두었다가 다시 보냄 */
 async function send(){
@@ -387,16 +391,16 @@ async function send(){
   try{
     const days={};for(const x in S.q){const[k,id]=x.split('/');(days[k]=days[k]||{})[id]=S.q[x]?true:null}
     for(const k in days){
-      const body=days[k];
+      const body=days[k];wrote++;
       await call(`${DBU}/checks/${k}/${S.wc}.json?auth=${await token()}`,{method:'PATCH',body:JSON.stringify(body)});
-      const d=net[k]=net[k]||{},c=d[S.wc]=d[S.wc]||{};
+      wrote++;const d=net[k]=net[k]||{},c=d[S.wc]=d[S.wc]||{};
       for(const id in body){if(body[id])c[id]=true;else delete c[id];if(S.q[k+'/'+id]===!!body[id])delete S.q[k+'/'+id]}
     }
-    netOk=true;sending=false;keepLocal();draw();send();
+    netOk=true;sending=false;warned=false;keepLocal();draw();send();
   }catch(e){
     sending=false;
     if(e.status===400||e.status===401||e.status===403){S.q={};S.mgr=false;S.rt='';tok='';keepLocal();draw();toast('로그인이 풀렸어요. 다시 로그인해 주세요.')}
-    else toast('인터넷이 연결되면 저장할게요.');
+    else if(!warned){warned=true;toast('인터넷이 연결되면 저장할게요.')}
   }
 }
 function tell(e){const m=String(e.message);
@@ -668,9 +672,15 @@ function toast(m,undo){const t=$('toast'),b=t.querySelector('button');t.firstEle
 /* ── 자정이 지나면 새 날로 ── */
 function tick(){const n=key(new Date());if(n!==real){const t=school(n);if(sel===today&&!$('ask').open)sel=t;real=n;today=t;draw()}}
 setInterval(tick,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refresh()}});
-/* Firebase: 화면을 보고 있을 때만 1분마다 새로 불러오기 */
-const refresh=()=>{if(!FB||document.hidden)return;send();pull()};
-setInterval(refresh,60000);
+/* Firebase: 화면을 보고 있을 때만 새로 불러오기. 간격을 바꾸려면 아래 숫자만 고치면 됨 (1000 = 1초) */
+const EVERY=1000;
+let loop=0,loading=false;
+const refresh=async()=>{
+  if(!FB||loading)return;clearTimeout(loop);
+  if(document.hidden)return;
+  loading=true;await Promise.all([send(),pull()]);loading=false;
+  loop=setTimeout(refresh,netOk?EVERY:5000);   /* 인터넷이 끊기면 5초마다 다시 시도 */
+};
 
 route();connect();refresh();
 }
