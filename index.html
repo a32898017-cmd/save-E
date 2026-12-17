@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>절약 케어</title>
-<meta name="claude:search" content="학교에서 쓰는 절약 실천 체크 앱. 불 끄기, 냉난방 끄기, 노트북 충전함 확인하기를 매일 눌러서 체크하고 이번 주 달성률을 막대로 본다. 학년 탭으로 반별 활동도 볼 수 있다. 반 관리자만 체크하고 다른 사람은 보기만 한다. 스마트폰 기기 관리 화면처럼 둥근 카드와 초록색 상태 문구로 되어 있고, 휴대폰 설정에 따라 밝은 테마와 다크 테마가 자동으로 바뀐다. 에너지 절약 체크리스트, 습관 트래커, 달력 기록.">
+<meta name="claude:search" content="학교에서 쓰는 절약 실천 체크 앱. 불 끄기, 냉난방 끄기, 노트북 충전함 확인하기를 매일 눌러서 체크하고 이번 주 달성률을 막대로 본다. 학년 탭으로 반별 활동을 보고, 실천 하나에 10점씩 쌓이는 반별 점수 순위도 볼 수 있다. 반 관리자만 체크하고 다른 사람은 보기만 한다. 스마트폰 기기 관리 화면처럼 둥근 카드와 초록색 상태 문구로 되어 있고, 휴대폰 설정에 따라 밝은 테마와 다크 테마가 자동으로 바뀐다. 에너지 절약 체크리스트, 습관 트래커, 달력 기록.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -64,7 +64,7 @@ main>#home>header+h2{margin-top:6px}
 #week{padding:18px 8px}
 dialog{margin:auto}
 }
-@media (hover:hover){.ic:hover,#goCls:hover{background:var(--card2)}.pill:hover{filter:brightness(1.05)}}
+@media (hover:hover){.ic:hover,.nav:hover{background:var(--card2)}.pill:hover{filter:brightness(1.05)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>
@@ -100,10 +100,11 @@ try{setTheme(localStorage.getItem('saving-care-theme'))}catch(e){}
 #toToday{display:block;margin:6px auto -8px;min-height:44px;padding:0 16px;color:var(--link);font-size:15px;font-weight:600}
 #list{padding:4px 17px}
 #role{display:inline-block;vertical-align:4px;margin-left:10px;font-style:normal;font-size:13px;font-weight:600;line-height:24px;padding:0 10px;border-radius:12px;background:var(--card2);color:var(--sub)}#role.on{background:var(--ok);color:#0e1410}
-#home h2{position:relative}#home>header+h2{margin-top:36px}#list[hidden]+#goCls{margin-top:34px}
-#goCls{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;margin-top:18px;padding:12px 17px;text-align:left;color:var(--sub)}
-#goCls:active{background:var(--card2)}#goCls svg{flex:none}
-#goCls span{flex:1}#goCls b{display:block;font-size:18px;color:var(--ink)}#goCls small{font-size:14px}
+#home h2{position:relative}#home>header+h2{margin-top:36px}#list[hidden]+.nav{margin-top:34px}
+.nav{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;margin-top:18px;padding:12px 17px;text-align:left;color:var(--sub)}
+.nav:active{background:var(--card2)}.nav svg{flex:none}
+.nav span{flex:1}.nav b{display:block;font-size:18px;color:var(--ink)}.nav small{font-size:14px}.nav+.nav{margin-top:10px}
+.it{position:relative}.plus{position:absolute;right:0;top:12px;font-size:17px;font-weight:700;color:var(--g2);pointer-events:none;animation:plus 1.1s ease-out forwards}@keyframes plus{0%{opacity:0;transform:translateY(12px)}25%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
 .it{display:block;width:100%;text-align:left;padding:16px 0 17px;border-bottom:1px solid var(--line)}
 .it:last-child{border:0}
 .it .n{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:16px;font-weight:500}
@@ -132,7 +133,8 @@ try{setTheme(localStorage.getItem('saving-care-theme'))}catch(e){}
 <div class="card" id="week"></div>
 <h2 id="listH">해야 할 일</h2>
 <div class="card" id="list"></div>
-<button class="card" id="goCls"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5v2H3V8zM4.500 11.500h3V18h-3zm6 0h3V18h-3zm6 0h3V18h-3zM3 19.500h18V22H3z"/></svg><span><b>반별 활동 보기</b><small id="clsSub"></small></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="card nav" id="goCls"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5v2H3V8zM4.500 11.500h3V18h-3zm6 0h3V18h-3zm6 0h3V18h-3zM3 19.500h18V22H3z"/></svg><span><b>반별 활동 보기</b><small id="clsSub"></small></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="card nav" id="goScore"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v2h3.500v3.500a4.500 4.500 0 0 1-4.200 4.500A6 6 0 0 1 13.200 16v2.500H17V21H7v-2.500h3.800V16a6 6 0 0 1-4.100-3A4.500 4.500 0 0 1 2.500 8.500V5H6zm0 4H4.500v1.500c0 1 .6 1.900 1.500 2.300zm12 0v3.800c.9-.4 1.500-1.300 1.500-2.300V7z"/></svg><span><b>반별 점수 보기</b><small id="scSub"></small></span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
 
 <!-- ───────── 기록 ───────── -->
@@ -193,6 +195,29 @@ try{setTheme(localStorage.getItem('saving-care-theme'))}catch(e){}
 <p class="note" id="cnote"></p>
 </section>
 
+<!-- ───────── 반별 점수 ───────── -->
+<section id="scores" hidden>
+<style>
+#ssum{text-align:center;padding:24px 16px 20px}
+#ssum b{display:block;font-size:40px;line-height:1.2;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#ssum span{font-size:15px;color:var(--sub)}
+#sgrade{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px}
+#rank{list-style:none;margin:0;padding:4px 17px}
+#rank li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:14px 0 16px;border-bottom:1px solid var(--line)}#rank li:last-child{border:0}
+#rank .no{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--off);color:var(--sub);font-variant-numeric:tabular-nums}
+#rank .m1{background:#f3c64b;color:#3d2c00}#rank .m2{background:#c3c8d0;color:#23272e}#rank .m3{background:#dd9f6c;color:#3a1d06}
+#rank .nm{font-size:17px;font-weight:600}#rank em{font-style:normal;font-size:13px;font-weight:700;color:#0e1410;background:var(--ok);border-radius:10px;padding:1px 9px;margin-left:4px;white-space:nowrap}
+#rank b{font-size:19px;font-variant-numeric:tabular-nums}
+#rank .bar{grid-column:2/4}
+</style>
+<header class="in"><button class="ic back" aria-label="뒤로"><svg width="26" height="26" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M15 4l-8 8 8 8"/></svg></button><h1>반별 점수</h1></header>
+<div class="card seg" id="speriod" role="group" aria-label="기간"><button data-p="week">이번 주</button><button data-p="month">이번 달</button><button data-p="all">전체</button></div>
+<div id="ssum"><b></b><span></span></div>
+<div class="card seg" id="sgrade" role="group" aria-label="학년"><button data-g="0">전체</button><button data-g="1">1학년</button><button data-g="2">2학년</button><button data-g="3">3학년</button></div>
+<ol class="card" id="rank"></ol>
+<p class="note" id="snote"></p>
+</section>
+
 <!-- ───────── 항목 편집 ───────── -->
 <section id="items" hidden>
 <style>
@@ -204,7 +229,7 @@ try{setTheme(localStorage.getItem('saving-care-theme'))}catch(e){}
 #add{padding:16px 17px 18px}
 #add label{font-size:15px;color:var(--sub)}
 #nw{width:100%;min-height:48px;margin:6px 0 12px;border:0;border-radius:14px;background:var(--card2);padding:0 14px;font-size:16px}
-#pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;border:0;margin:0 0 16px;padding:0}
+#pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;border:0;margin:0 0 16px;padding:0}
 #pick label{height:46px;border-radius:14px;background:var(--card2);display:grid;place-items:center;cursor:pointer}
 #pick input{position:absolute;opacity:0;pointer-events:none}
 #pick label:has(:checked){background:var(--pick);color:var(--pickt)}
@@ -302,6 +327,7 @@ const ICON={
  plug:'<path d="M8 2h2v5h4V2h2v5h2v4a6 6 0 0 1-5 5.900V22h-2v-5.100A6 6 0 0 1 6 11V7h2z"/>',
  pc:'<path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6.500v2H17v2H7v-2h3.500v-2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>',
  laptop:'<path d="M5 4h14a1.500 1.500 0 0 1 1.500 1.500V15h-17V5.500A1.500 1.500 0 0 1 5 4zM1.500 16.500h21V18a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2zM12.800 5.800L9 10.300h2.500L11 13.500l4-4.700h-2.600z" fill-rule="evenodd"/>',
+ board:'<path fill-rule="evenodd" d="M3 3h18a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-3.300l1.600 5h-2l-1.600-5H8.300l-1.600 5h-2l1.600-5H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM7 12.900l3-3 2.500 2.500 4.600-4.600-1.200-1.200-3.400 3.400L10 7.500l-4.200 4.200z"/>',
  drop:'<path d="M12 2c3.500 4.500 7 8.500 7 12.500a7 7 0 0 1-14 0C5 10.500 8.500 6.500 12 2z"/>',
  bowl:'<path d="M2 11h20c0 4-2.300 7.300-6 8.600V21H8v-1.400C4.300 18.300 2 15 2 11zM8 3h1.700c0 2.500 1 3 1 6H9C9 6.500 8 6 8 3zm5 0h1.700c0 2.500 1 3 1 6H14c0-2.500-1-3-1-6z"/>',
  door:'<path d="M5 3h12a1 1 0 0 1 1 1v15h3v2H3v-2h1V4a1 1 0 0 1 1-1zm9 8a1.300 1.300 0 1 0 0 2.600A1.300 1.300 0 0 0 14 11z"/>',
@@ -316,10 +342,16 @@ const col=i=>{const c=COLOR[(+i.color||0)%6];return `--a:${c[0]};--b:${c[1]}`};
 const BASE=[
  {id:'light',name:'불 끄기',q:'교실을 나갈 때 불을 껐나요?',icon:'bulb',color:0},
  {id:'aircon',name:'냉난방 끄기',q:'빈 교실의 냉난방기를 껐나요?',icon:'cool',color:1},
+ {id:'board',name:'전자칠판 전원 끄기',q:'수업이 끝나고 전자칠판 전원을 껐나요?',icon:'board',color:3},
  {id:'laptop',name:'노트북 충전함 확인하기',q:'노트북이 충전함에 모두 들어가 충전되고 있나요?',icon:'laptop',color:2}];
 /* 예전 버전에서 저장된 목록을 새 항목으로 바꾸기 */
-const VER=3;
-const convert=(list,v)=>v>=2?list:list.filter(i=>!['plug','water','meal'].includes(i.id)).map(i=>i.id==='pc'?BASE[2]:i);
+const VER=4;
+const isId=id=>BASE.find(i=>i.id===id);
+const convert=(list,v)=>{
+  list=v>=2?list:list.filter(i=>!['plug','water','meal'].includes(i.id)).map(i=>i.id==='pc'?isId('laptop'):i);
+  if(v<4&&!list.some(i=>i.id==='board')){const a=list.findIndex(i=>i.id==='aircon'),n=list.findIndex(i=>i.id==='laptop');list=[...list];list.splice(a>=0?a+1:n>=0?n:list.length,0,isId('board'))}
+  return list;
+};
 
 /* ── 학교 반 구성: 학년별 반 수 ── */
 const SCHOOL={1:6,2:7,3:7};
@@ -514,6 +546,7 @@ function drawHome(){
     b.className=k===sel?'sel':'';k===sel?b.setAttribute('aria-current','date'):b.removeAttribute('aria-current');
     b.setAttribute('aria-label',`${dt(k).getMonth()+1}월 ${dt(k).getDate()}일, ${n}가지 실천`);
   }
+  {const me=myRoom()&&ranking('all').find(x=>x.c===myRoom());$('scSub').textContent=me?`${label(me.c)} ${me.pt}점${me.pt?`, 전교 ${me.no}위`:''}`:'실천할 때마다 10점씩 올라가요'}
   document.querySelector('#home h2').textContent=same?'이번 주':'그 주';
   $('clsSub').textContent=S.mgr?label(S.wc)+' 관리자':S.cls?`우리 반: ${label(S.cls)}`:`1~3학년 ${rooms().length}개 반`;
 }
@@ -522,7 +555,7 @@ function drawHome(){
 function drawRecords(){
   const back=k=>school(plus(k,-1));let n=0,k=count(today)?today:back(today);while(count(k)){n++;k=back(k)}
   $('stk').textContent=n+'일';
-  $('tot').textContent=[...new Set(FB?Object.keys(net):[S,...(S.mgr?[]:Object.values(people))].flatMap(p=>Object.keys(p.days||{})))].reduce((a,k)=>a+count(k),0)+'회';
+  $('tot').textContent=allDays(S.mgr).reduce((a,k)=>a+count(k),0)+'회';
   const[y,m]=month.split('-').map(Number),len=new Date(y,m,0).getDate(),t=todo().length;
   $('mon').textContent=`${y}년 ${m}월`;$('nm').disabled=month>=today.slice(0,7);$('nm').style.opacity=$('nm').disabled?.25:1;
   const ks=[...Array(len)].map((_,i)=>`${month}-${pad(i+1)}`).filter(k=>!off(k)),gap=dt(ks[0]).getDay()-1;
@@ -585,6 +618,33 @@ $('duty').onclick=()=>{$('room').close();S.mgr?logout():openLogin(pickd)};
 $('roleBt').onclick=()=>S.mgr?logout():openLogin(S.cls);
 $('rx').onclick=()=>$('room').close();
 
+/* ── 반별 점수: 공통 항목을 하나 실천할 때마다 POINT점 ── */
+const POINT=10;
+function allDays(mine){return [...new Set(FB?[...Object.keys(net),...Object.keys(S.q).map(x=>x.split('/')[0])]:[S,...(mine?[]:Object.values(people))].flatMap(p=>Object.keys(p.days||{})))].filter(k=>k<=today)}
+let period='all',sg='0';
+/* 점수 높은 순. 점수가 같으면 같은 등수 */
+function ranking(p,g='0'){
+  const from=p==='week'?monday(today):p==='month'?today.slice(0,7)+'-01':'',ks=allDays().filter(k=>k>=from);
+  const l=rooms().filter(c=>g==='0'||c[0]===g).map(c=>({c,pt:ks.reduce((a,k)=>a+BASE.filter(i=>did(c,k,i.id)).length,0)*POINT}));
+  l.sort((a,b)=>b.pt-a.pt);l.forEach((x,n)=>x.no=n&&l[n-1].pt===x.pt?l[n-1].no:n+1);return l;
+}
+const myRoom=()=>S.mgr?S.wc:S.cls;
+let barW={};
+function drawScores(){
+  for(const b of $('speriod').children)b.setAttribute('aria-pressed',b.dataset.p===period);
+  for(const b of $('sgrade').children)b.setAttribute('aria-pressed',b.dataset.g===sg);
+  const l=ranking(period,sg),every=ranking(period),top=l[0].pt,my=myRoom(),me=every.find(x=>x.c===my),w={week:'이번 주',month:'이번 달',all:'지금까지'}[period];
+  const firsts=every.filter(x=>x.pt&&x.no===1),[big,sub]=$('ssum').children;
+  big.textContent=me?me.pt+'점':firsts.length?firsts[0].pt+'점':'0점';
+  sub.textContent=me?(me.pt?`${w} ${label(my)} 점수, 전교 ${every.length}개 반 중 ${me.no}위`:`${w} ${label(my)}은 아직 점수가 없어요.`):firsts.length?`${w} 1위 ${label(firsts[0].c)}${firsts.length>1?` 외 ${firsts.length-1}개 반`:''}`:`${w} 점수를 받은 반이 아직 없어요.`;
+  $('rank').innerHTML=l.map(x=>`<li data-c="${x.c}"><span class="no ${x.pt&&x.no<4?'m'+x.no:''}">${x.pt?x.no:'-'}</span><span class="nm">${label(x.c)}${x.c===my?' <em>우리 반</em>':''}</span><b>${x.pt}점</b><span class="bar"><i style="width:${barW[x.c]||0}%"></i></span></li>`).join('');
+  $('rank').offsetWidth;   /* 막대가 이전 길이에서 새 길이로 부드럽게 움직이게 함 */
+  for(const x of l){barW[x.c]=top?x.pt/top*100:0;$('rank').querySelector(`[data-c="${x.c}"] i`).style.width=barW[x.c]+'%'}
+  $('snote').textContent=`실천 하나에 ${POINT}점이고, 한 반이 하루에 ${BASE.length*POINT}점까지 받을 수 있어요. 관리자가 따로 추가한 항목은 점수에 들어가지 않아요.`;
+}
+$('speriod').onclick=e=>{const b=e.target.closest('[data-p]');if(b){period=b.dataset.p;drawScores()}};
+$('sgrade').onclick=e=>{const b=e.target.closest('[data-g]');if(b){sg=b.dataset.g;drawScores()}};
+
 /* ── 항목 편집 화면 ── */
 function drawItems(){
   $('mgrOnly').hidden=!S.mgr;$('reset').hidden=!S.mgr||FB;if(FB)$('where').textContent='학교 공용 저장소 (누구나 볼 수 있어요)';
@@ -626,16 +686,18 @@ drawTheme();
 
 /* ── 화면 이동 ── */
 let view='home';
-function draw(){if(view!=='home')drawHome();view==='records'?drawRecords():view==='items'?drawItems():view==='classes'?drawClasses():view==='setup'?drawSetup():drawHome()}
-function route(){if(FB&&location.hash==='#records'&&!full){full=true;pull(plus(today,-370))}const h=location.hash.slice(1);view=['records','items','classes','setup'].includes(h)?h:'home';for(const v of['home','records','items','classes','setup'])$(v).hidden=v!==view;document.querySelector('main').dataset.v=view;draw();scrollTo(0,0)}
+function draw(){if(view!=='home')drawHome();view==='records'?drawRecords():view==='items'?drawItems():view==='classes'?drawClasses():view==='scores'?drawScores():view==='setup'?drawSetup():drawHome()}
+function route(){if(['#records','#scores'].includes(location.hash))pull(plus(today,-370));const h=location.hash.slice(1);view=['records','items','classes','scores','setup'].includes(h)?h:'home';for(const v of['home','records','items','classes','scores','setup'])$(v).hidden=v!==view;document.querySelector('main').dataset.v=view;draw();scrollTo(0,0)}
 function open(v){location.hash=v;route()}
 addEventListener('hashchange',route);
 $('goRec').onclick=()=>{month=sel.slice(0,7);open('records')};
 $('goSet').onclick=()=>open('items');
 $('goCls').onclick=()=>open('classes');
+$('goScore').onclick=()=>open('scores');
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>open('home'));
 
-$('list').onclick=e=>{const b=e.target.closest('.it');if(!b)return;if(!S.mgr)return toast('체크는 관리자만 할 수 있어요.');mark(sel,b.dataset.id,!done(sel,b.dataset.id))};
+$('list').onclick=e=>{const b=e.target.closest('.it');if(!b)return;if(!S.mgr)return toast('체크는 관리자만 할 수 있어요.');const on=!done(sel,b.dataset.id);mark(sel,b.dataset.id,on);
+  b.querySelector('.plus')?.remove();if(on&&isId(b.dataset.id)){const x=document.createElement('span');x.className='plus';x.textContent='+'+POINT+'점';b.append(x);setTimeout(()=>x.remove(),1200)}};
 const pickDay=e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;sel=b.dataset.k;if(view==='home'){draw();scrollTo({top:0,behavior:'smooth'})}else open('home')};
 $('week').onclick=pickDay;$('calg').onclick=pickDay;
 $('toToday').onclick=()=>{sel=today;draw()};
@@ -678,7 +740,8 @@ let loop=0,loading=false;
 const refresh=async()=>{
   if(!FB||loading)return;clearTimeout(loop);
   if(document.hidden)return;
-  loading=true;await Promise.all([send(),pull()]);loading=false;
+  loading=true;await Promise.all([send(),pull(full?undefined:plus(today,-370))]);if(netOk)full=true;   /* 처음 한 번은 전체 기록, 그다음부터는 이번 주만 */
+  loading=false;
   loop=setTimeout(refresh,netOk?EVERY:5000);   /* 인터넷이 끊기면 5초마다 다시 시도 */
 };
 
